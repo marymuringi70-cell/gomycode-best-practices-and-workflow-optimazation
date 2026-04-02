@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing Cards</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Card container */
+.pricing-container {
+  display: flex;
+  gap: 20px;
+}
+
+/* Reusable Card */
+.pricing-card {
+  width: 280px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.pricing-card:hover {
+  transform: translateY(-5px);
+}
+
+.title {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.price {
+  font-size: 20px;
+  color: green;
+  margin-bottom: 15px;
+}
+
+.features {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 20px;
+}
+
+.features li {
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+/* Button */
+.btn {
+  background: blue;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background: darkblue;
+}
+</style>
+</head>
+
+<body>
+
+<div class="pricing-container" id="app"></div>
+
+<script>
+// Reusable component function
+function createCard(title, price, features) {
+  const card = document.createElement("div");
+  card.className = "pricing-card";
+
+  card.innerHTML = `
+    <h2 class="title">${title}</h2>
+    <p class="price">${price}</p>
+    <ul class="features">
+      ${features.map(f => `<li>${f}</li>`).join("")}
+    </ul>
+    <button class="btn">Start Trial</button>
+  `;
+
+  return card;
+}
+
+// Example usage
+const app = document.getElementById("app");
+
+app.appendChild(createCard("Basic Plan", "$9.99 /month", [
+  "1 GB Storage",
+  "Basic Support",
+  "All Core Features"
+]));
+
+app.appendChild(createCard("Pro Plan", "$19.99 /month", [
+  "10 GB Storage",
+  "Priority Support",
+  "Advanced Features"
+]));
+</script>
+
+</body>
+</html>
